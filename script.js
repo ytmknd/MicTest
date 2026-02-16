@@ -62,9 +62,7 @@ startBtn.addEventListener("click", startRecording);
 stopBtn.addEventListener("click", stopRecording);
 
 async function startRecording() {
-    if (audioCtx) {
-        await audioCtx.close();
-    }
+    await cleanupAudio();
 
     const deviceId = audioSelect.value;
     const constraints = {
@@ -108,16 +106,8 @@ async function startRecording() {
     }
 }
 
-function stopRecording() {
-    if (stream) {
-        stream.getTracks().forEach(track => track.stop());
-    }
-    if (audioCtx && audioCtx.state !== "closed") {
-        audioCtx.close();
-    }
-    if (animationFrameId) {
-        cancelAnimationFrame(animationFrameId);
-    }
+async function stopRecording() {
+    await cleanupAudio();
 
     // リセット
     meterFill.style.width = "0%";
@@ -128,6 +118,30 @@ function stopRecording() {
     audioSelect.disabled = false;
     statusMsg.textContent = "停止しました。";
     statusMsg.style.color = "#888";
+}
+
+async function cleanupAudio() {
+    if (animationFrameId) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = undefined;
+    }
+    if (stream) {
+        stream.getTracks().forEach(track => track.stop());
+        stream = undefined;
+    }
+    if (audioCtx) {
+        if (audioCtx.state !== "closed") {
+            try {
+                await audioCtx.close();
+            } catch (err) {
+                console.warn("AudioContext close error:", err);
+            }
+        }
+        audioCtx = undefined;
+    }
+    analyser = undefined;
+    micSource = undefined;
+    dataArray = undefined;
 }
 
 function drawMeter() {
