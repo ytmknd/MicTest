@@ -1,0 +1,40 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>マイク入力テスト</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>マイク入力テスト</h1>
+        
+        <div class="controls">
+            <div class="input-group">
+                <label for="audioSource">入力ソース: </label>
+                <select id="audioSource"></select>
+            </div>
+
+            <div class="buttons">
+                <button id="startButton">録音開始</button>
+                <button id="stopButton" disabled>中止</button>
+            </div>
+        </div>
+
+        <div class="meter-area">
+            <div class="vu-meter-box">
+                <div class="vu-scale">
+                    <span>-20</span><span>-10</span><span>-5</span><span>-3</span><span>0</span><span>+3</span>
+                </div>
+                <div id="vuMeter" class="vu-meter-bar">
+                    <div id="vuMeterFill"></div>
+                </div>
+            </div>
+            <div id="volumeVal">Volume: - dB</div>
+        </div>
+        <p id="statusMessage">準備完了</p>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

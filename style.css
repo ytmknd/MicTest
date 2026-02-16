@@ -1,0 +1,160 @@
+﻿body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #222;
+    color: #eee;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background-color: #333;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    width: 90%;
+    max-width: 600px;
+}
+
+h1 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    color: #fff;
+    font-weight: 300;
+}
+
+.controls {
+    margin-bottom: 2rem;
+    background: #444;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.input-group {
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+label {
+    margin-bottom: 5px;
+    font-size: 0.9em;
+    color: #aaa;
+}
+
+select {
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid #555;
+    background-color: #222;
+    color: #fff;
+    width: 100%;
+    font-size: 1rem;
+}
+
+.buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+button {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    text-transform: uppercase;
+}
+
+#startButton {
+    background-color: #4CAF50;
+    color: white;
+}
+#startButton:hover { background-color: #45a049; }
+#startButton:disabled { background-color: #555; color: #888; cursor: not-allowed; }
+
+#stopButton {
+    background-color: #f44336;
+    color: white;
+}
+#stopButton:hover { background-color: #d32f2f; }
+#stopButton:disabled { background-color: #555; color: #888; cursor: not-allowed; }
+
+.meter-area {
+    margin-top: 2rem;
+    padding: 1rem;
+    background: #111;
+    border-radius: 8px;
+    border: 1px solid #444;
+}
+
+.vu-meter-box {
+    position: relative;
+    height: 40px;
+    background: #000;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+    margin-bottom: 10px;
+}
+
+.vu-scale {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 10px;
+    box-sizing: border-box;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.5;
+}
+
+.vu-scale span {
+    font-size: 0.7em;
+    color: #fff;
+    line-height: 40px;
+    font-family: monospace;
+}
+
+.vu-meter-bar {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+#vuMeterFill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        #00ff00 0%, 
+        #00ff00 60%, 
+        #ffff00 60%, 
+        #ffff00 85%, 
+        #ff0000 85%, 
+        #ff0000 100%);
+    transition: width 0.05s ease-out;
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.5);
+}
+
+#volumeVal {
+    font-family: monospace;
+    color: #0f0;
+    margin-top: 5px;
+}
+
+#statusMessage {
+    margin-top: 1rem;
+    font-size: 0.9em;
+    color: #888;
+}
